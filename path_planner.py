@@ -101,9 +101,8 @@ class A_star_planner:
         while curr != start_node:
             path.append(curr)
             curr = came_from[curr]
-        path.reverse()
         path.append(start_node)
-
+        path.reverse()
         return path
 
 

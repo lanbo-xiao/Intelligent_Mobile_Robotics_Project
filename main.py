@@ -1,5 +1,10 @@
+import random
+import numpy as np
 from flight_environment import FlightEnvironment
-from path_planner import A_star_planner
+from path_planner import A_star_planner 
+
+random.seed(43)
+np.random.seed(43)
 
 env = FlightEnvironment(50)
 start = (1,2,0)
