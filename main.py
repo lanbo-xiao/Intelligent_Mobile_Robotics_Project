@@ -2,6 +2,7 @@ import random
 import numpy as np
 from flight_environment import FlightEnvironment
 from path_planner import A_star_planner 
+from trajectory_generator import TrajectoryGenerator
 
 random.seed(43)
 np.random.seed(43)
@@ -19,14 +20,20 @@ goal = (18,18,3)
 #   - column 3 contains the z-coordinates of all path points
 # This `path` array will be provided to the `env` object for visualization.
 
-path = A_star_planner(env).plan(start, goal)
+planner = A_star_planner(env)
+path = planner.plan(start, goal)
 
 # --------------------------------------------------------------------------------------------------- #
 
 
 env.plot_cylinders(path)
 
+trajectory_generator = TrajectoryGenerator()
+path = np.asarray(path, dtype=float)
+trajectory_data = trajectory_generator.generate_trajectory(path)
 
+t_samples, traj_x, traj_y, traj_z = trajectory_data
+trajectory_generator.visualize(path, t_samples, traj_x, traj_y, traj_z)
 # --------------------------------------------------------------------------------------------------- #
 #   Call your trajectory planning algorithm here. The algorithm should
 #   generate a smooth trajectory that passes through all the previously
